@@ -122,6 +122,9 @@ class Workflow:
             if hasattr(cls.states, "entries"):
                 # Django Extended choices
                 initial_state = cls.states.entries[0].value
+            elif hasattr(cls.states, "values"):
+                # Django Text choices
+                initial_state = cls.states.values[0]
             else:
                 # Regular string list
                 initial_state = cls.states[0]
